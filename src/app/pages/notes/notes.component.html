@@ -1,0 +1,95 @@
+<div class="notes-page">
+
+    <!-- Take Note Section -->
+
+    <div class="take-note-container">
+        <!-- Collapsed View -->
+        <div class="take-note-collapsed" *ngIf="!isNoteEditorVisible" (click)="openNoteEditor()">
+            <span>Take a note...</span>
+            <div class="note-icons">
+                <i class="fa-regular fa-square-check"></i>
+                <i class="fa-regular fa-lightbulb"></i>
+            </div>
+
+        </div>
+
+        <!-- Expanded View -->
+
+        <div class="take-note-expanded" *ngIf="isNoteEditorVisible">
+
+            <input type="text" class="form-control note-title" placeholder="Title"
+                [(ngModel)]="createNoteRequest.title">
+
+            <textarea class="form-control note-description" rows="2" placeholder="Take a note..."
+                [(ngModel)]="createNoteRequest.description"></textarea>
+
+            <div class="note-expanded-footer">
+
+                <div class="d-flex justify-content-between card-buttons">
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-palette"></i>
+                        <span class="tooltip-text">Change color</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="tooltip-text">Remind me</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span class="tooltip-text">Collaborator</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-image"></i>
+                        <span class="tooltip-text">Add image</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-box-archive"></i>
+                        <span class="tooltip-text">Archive</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-box-archive"></i>
+                        <span class="tooltip-text">Un Archive</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                        <span class="tooltip-text">More</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-reply"></i>
+                        <span class="tooltip-text">Undo</span>
+                    </button>
+                    <button class="tooltip-wrapper">
+                        <i class="fa-solid fa-share"></i>
+                        <span class="tooltip-text">Redo</span>
+                    </button>
+                    <!-- <button class="btn btn-primary" (click)="createNoteAsync()">
+                    Save
+                </button> -->
+                    <button class="btn btn-light" (click)="createNoteAsync()">
+                        Close
+                    </button>
+
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="notes-grid">
+
+        <ng-container *ngFor="
+                let note of notes;
+                trackBy: trackByNoteId
+            ">
+            <app-notes-card [note]="note" [compName]="'Home'" (loadNotes)="loadNotesAsync()"></app-notes-card>
+        </ng-container>
+
+
+    </div>
+
+</div>

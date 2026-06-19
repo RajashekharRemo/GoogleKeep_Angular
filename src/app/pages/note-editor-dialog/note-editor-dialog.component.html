@@ -1,0 +1,37 @@
+<!-- BACKDROP -->
+<div class="popup-backdrop" (click)="onCloseAsync()">
+
+    <!-- POPUP BOX -->
+    <div class="popup-container"
+         [style.backgroundColor]="editableNote.colorCode"
+         (click)="$event.stopPropagation()">
+
+        <input
+            class="title-input"
+            [(ngModel)]="editableNote.title"
+            placeholder="Title" />
+
+        <textarea
+            class="desc-input"
+            [(ngModel)]="editableNote.description"
+            placeholder="Take a note...">
+        </textarea>
+
+        <div class="popup-footer">
+
+            <div class="actions">
+                <button><i class="fa fa-palette"></i></button>
+                <button><i class="fa fa-bell"></i></button>
+                <button><i class="fa fa-user-plus"></i></button>
+            </div>
+
+            <div class="right-actions">
+                <button class="close-btn" (click)="onCloseAsync()">Close</button>
+                <button class="save-btn" (click)="onSaveAsync()">Save</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

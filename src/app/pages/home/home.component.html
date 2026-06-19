@@ -1,0 +1,178 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom keep-navbar">
+
+    <div class="container-fluid">
+
+        <!-- Left Section -->
+        <div class="d-flex align-items-center">
+
+            <button class="btn menu-btn me-3 tooltip-wrapper" type="button" (click)="toggleSidebar()">
+
+                <i class="fa-solid fa-bars"></i>
+                <span class="tooltip-text">Main Menu</span>
+
+            </button>
+
+            <img src="assets/images/keep-logo.png" alt="Keep" class="keep-logo">
+
+            <span class="keep-title ms-2 me-4">
+                Keep
+            </span>
+
+        </div>
+
+        <!-- Center Search -->
+        <div class="search-container d-none d-md-flex">
+
+            <div class="search-box">
+                <div class="tooltip-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span class="tooltip-text">Search</span>
+
+                </div>
+
+
+                <input type="text" class="form-control border-0 shadow-none" placeholder="Search">
+
+            </div>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="d-flex align-items-center">
+
+            <button class="btn nav-icon-btn tooltip-wrapper">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="tooltip-text">Refresh</span>
+
+            </button>
+
+            <button class="btn nav-icon-btn tooltip-wrapper">
+                <i class="fa-solid fa-gear"></i>
+                <span class="tooltip-text">Settings</span>
+            </button>
+
+            <!-- <button class="btn nav-icon-btn tooltip-wrapper">
+                <i class="fa-solid fa-grip"></i>
+            </button> -->
+
+            <div class="user-avatar ms-3">
+                R
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="layout-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" [ngClass]="{
+            'sidebar-expanded': isSidebarExpanded,
+            'sidebar-collapsed': !isSidebarExpanded
+        }">
+
+        <ul class="nav flex-column">
+
+            <li class="nav-item">
+
+                <a class="nav-link" routerLink="/home" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+
+                    <i class="fa-regular fa-lightbulb"></i>
+
+                    <span *ngIf="isSidebarExpanded">
+                        Notes
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li class="nav-item">
+
+                <a class="nav-link">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span *ngIf="isSidebarExpanded">
+                        Reminders
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li class="nav-item">
+
+                <a class="nav-link">
+
+                    <i class="fa-solid fa-pencil"></i>
+
+                    <span *ngIf="isSidebarExpanded">
+                        Edit Labels
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li class="nav-item">
+
+                <a class="nav-link" routerLink="/home/archive" routerLinkActive="active">
+
+                    <i class="fa-solid fa-box-archive"></i>
+
+                    <span *ngIf="isSidebarExpanded">
+                        Archive
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li class="nav-item">
+
+                <a class="nav-link" routerLink="/home/trash" routerLinkActive="active">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    <span *ngIf="isSidebarExpanded">
+                        Trash
+                    </span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" [ngClass]="{
+            'main-expanded': isSidebarExpanded,
+            'main-collapsed': !isSidebarExpanded
+        }">
+
+        <router-outlet></router-outlet>
+
+    </main>
+
+</div>
+
+<!-- 
+Layout Structure
+<app-navbar></app-navbar>
+
+<div class="layout-container">
+
+    <app-sidebar></app-sidebar>
+
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+
+</div> -->

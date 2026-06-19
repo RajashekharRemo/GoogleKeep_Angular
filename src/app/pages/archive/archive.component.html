@@ -1,0 +1,23 @@
+<div class="archive-page">
+    <div class="loading-container" *ngIf="isLoading">
+        Loading archived notes...
+    </div>
+
+    <div class="empty-state" *ngIf="
+            !isLoading &&
+            archivedNotes.length === 0
+        ">
+        No archived notes found.
+    </div>
+
+    <div class="notes-grid">
+         <ng-container *ngFor="
+                let note of archivedNotes;
+                trackBy: trackByNoteId
+            ">
+            <app-notes-card [note]="note" [compName]="'Archive'" (loadNotes)="loadArchivedNotesAsync()"></app-notes-card>
+        </ng-container>
+
+    </div>
+
+</div>

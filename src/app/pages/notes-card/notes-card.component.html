@@ -1,0 +1,172 @@
+<div class="note-card" [style.background-color]="note.colorCode">
+    <div class="note-header" (click)="openEditModel()">
+        <h6>{{ note.title }}</h6>
+
+        <button class="tooltip-wrapper" *ngIf="compName =='Home' || compName =='Archive'">
+            <i class="fa-solid fa-thumbtack"></i>
+            <span class="tooltip-text">Pin Archived Note</span>
+
+        </button>
+    </div>
+
+    <p (click)="openEditModel()">
+        {{ note.description }}
+    </p>
+
+    <div class="note-footer">
+        <!-- {{ note.createdOn | date:'dd-MMM-yyyy' }} -->
+
+        <div class="d-flex justify-content-between card-buttons">
+            <button class="tooltip-wrapper" *ngIf="compName =='Home' || compName =='Archive'" (click)="callColors()">
+                <i class="fa-solid fa-palette"></i>
+                <span class="tooltip-text">Change color</span>
+            </button>
+            <button class="tooltip-wrapper" *ngIf="compName =='Home' || compName =='Archive'">
+                <i class="fa-solid fa-bell"></i>
+                <span class="tooltip-text">Remind me</span>
+            </button>
+            <button class="tooltip-wrapper" *ngIf="compName =='Home' || compName =='Archive'">
+                <i class="fa-solid fa-user-plus"></i>
+                <span class="tooltip-text">Collaborator</span>
+            </button>
+            <button class="tooltip-wrapper" *ngIf="compName =='Home' || compName =='Archive'">
+                <i class="fa-solid fa-image"></i>
+                <span class="tooltip-text">Add image</span>
+            </button>
+            <button class="tooltip-wrapper" *ngIf="compName =='Home'" (click)="archiveNoteAsync()">
+                <i class="fa-solid fa-box-archive"></i>
+                <span class="tooltip-text">Archive</span>
+            </button>
+            <button class="tooltip-wrapper" *ngIf="compName =='Archive'" (click)="unArchiveNoteAsync()">
+                <i class="fa-solid fa-box-archive"></i>
+                <span class="tooltip-text">Un Archive</span>
+            </button>
+            <button class="tooltip-wrapper" *ngIf="compName =='Home' || compName =='Archive'"
+                (click)="toggleMenu(); $event.stopPropagation()">
+                <!--(click)="toggleMenu()"-->
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+                <span class="tooltip-text">More</span>
+
+            </button>
+
+        </div>
+        <div class="d-flex card-buttons">
+            <button class="tooltip-wrapper" *ngIf="compName =='Trash'" (click)="deleteNoteAsync()">
+                <i class="fa-solid fa-trash"></i>
+                <span class="tooltip-text">Remove</span>
+            </button>
+            <button class="tooltip-wrapper" class="ms-3" *ngIf="compName =='Trash'" (click)="restoreTrashNoteAsync()">
+                <i class="fa-solid fa-trash-can-arrow-up"></i>
+                <span class="tooltip-text">Restore</span>
+            </button>
+        </div>
+    </div>
+
+</div>
+
+
+
+<div class="more-menu-container" #menuContainer>
+    <div class="more-menu" *ngIf="showMenu">
+        <button (click)="trashNoteAsync()">
+            <i class="fa-solid fa-trash"></i>
+            Delete note
+        </button>
+
+        <!--(click)="makeCopy()"-->
+        <button>
+            <i class="fa-solid fa-copy"></i>
+            Make a copy
+        </button>
+
+        <!--(click)="showLabels()"-->
+        <button>
+            <i class="fa-solid fa-tag"></i>
+            Add label
+        </button>
+
+        <!--(click)="showVersionHistory()"-->
+        <button>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Version history
+        </button>
+    </div>
+</div>
+
+
+<div class="color-card d-flex justify-content-between" *ngIf="colorBlockToggle">
+    <button class="color-code" (click)="selectColor('#fff')"
+        style="background-color: #fff; border: 0.5px solid indigo; "></button>
+    <button class="color-code" (click)="selectColor('#faafa8')" style="background-color: #faafa8;"></button>
+    <button class="color-code" (click)="selectColor('#f39f76')" style="background-color: #f39f76;"></button>
+    <button class="color-code" (click)="selectColor('#fff8b8')" style="background-color: #fff8b8;"></button>
+    <button class="color-code" (click)="selectColor('#e2f6d3')" style="background-color: #e2f6d3;"></button>
+    <button class="color-code" (click)="selectColor('#b4ddd3')" style="background-color: #b4ddd3;"></button>
+    <button class="color-code" (click)="selectColor('#d4e4ed')" style="background-color: #d4e4ed;"></button>
+    <button class="color-code" (click)="selectColor('#aeccdc')" style="background-color: #aeccdc;"></button>
+    <button class="color-code" (click)="selectColor('#d3bfbd')" style="background-color: #d3bfbd;"></button>
+    <button class="color-code" (click)="selectColor('#f6e2dd')" style="background-color: #f6e2dd;"></button>
+    <button class="color-code" (click)="selectColor('#efeff1')" style="background-color: #efeff1;"></button>
+</div>
+
+
+
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeEditModel()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+
+        <!-- 
+        <div class="modal-header">
+            <h2>Hi</h2>
+            <button class="close-btn" (click)="closeEditModel()">✕</button>
+        </div> 
+        -->
+
+        <div class="modal-body">
+            <div>
+                <input type="text" class="form-control note-title" placeholder="Title" name="title" [(ngModel)]="note.title">
+
+                <textarea class="form-control note-description" rows="3" placeholder="Take a note..."
+                 name="description" [(ngModel)]="note.description"></textarea>
+            </div>
+            <div class="d-flex justify-content-between card-buttons">
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="tooltip-text">Remind me</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span class="tooltip-text">Collaborator</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-image"></i>
+                    <span class="tooltip-text">Add image</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-box-archive"></i>
+                    <span class="tooltip-text">Archive</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-box-archive"></i>
+                    <span class="tooltip-text">Un Archive</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                    <span class="tooltip-text">More</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-reply"></i>
+                    <span class="tooltip-text">Undo</span>
+                </button>
+                <button class="tooltip-wrapper">
+                    <i class="fa-solid fa-share"></i>
+                    <span class="tooltip-text">Redo</span>
+                </button>
+                <button class="btn btn-light" (click)="closeEditModel()">
+                    Close
+                </button>
+            </div>
+        </div>
+
+
+    </div>
+</div>

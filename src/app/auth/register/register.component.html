@@ -1,0 +1,141 @@
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h1>Create Account</h1>
+
+        <form #registerForm="ngForm" (ngSubmit)="onSubmitAsync(registerForm)" novalidate>
+
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+
+                <input id="firstName" type="text" name="firstName" [(ngModel)]="registerUserRequest.firstName"
+                    #firstName="ngModel" required />
+
+                <!-- @if(firstName.invalid && firstName.touched) {
+                    <small class="error">
+                        First name is required.
+                    </small>
+                } -->
+                <div *ngIf="firstName.invalid && firstName.touched">
+
+                    <small class="error" *ngIf="firstName.errors?.['required']">
+                        First name is required.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+
+                <input id="lastName" type="text" name="lastName" [(ngModel)]="registerUserRequest.lastName"
+                    #lastName="ngModel" required />
+
+                <div *ngIf="lastName.invalid && lastName.touched">
+
+                    <small class="error" *ngIf="lastName.errors?.['required']">
+                        Last name is required.
+                    </small>
+
+                </div>
+            </div>
+
+            <!-- Username -->
+            <!-- <div class="form-group">
+                <label for="userName">Username</label>
+
+                <input id="userName" type="text" name="userName" [(ngModel)]="registerUserRequest.userName"
+                    #userName="ngModel" required minlength="8" />
+
+                <div *ngIf="userName.invalid && userName.touched">
+
+                    <small class="error" *ngIf="userName.errors?.['required']">
+                        User name is required.
+                    </small>
+
+                    <small class="error" *ngIf="userName.errors?.['minlength']">
+                        User name must be at least 8 characters.
+                    </small>
+
+                </div>
+            </div> -->
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input id="email" type="email" name="email" [(ngModel)]="registerUserRequest.email" #email="ngModel"
+                    required email />
+
+                <div *ngIf="email.invalid && email.touched">
+
+                    <small class="error" *ngIf="email.errors?.['required']">
+                        Email is required.
+                    </small>
+                    <small class="error" *ngIf="email.errors?.['email']">
+                        Please enter a valid email address.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input id="password" type="password" name="password" [(ngModel)]="registerUserRequest.password"
+                    #password="ngModel" required minlength="8" />
+
+                <div *ngIf="password.invalid && password.touched">
+
+                    <small class="error" *ngIf="password.errors?.['required']">
+                        Password is required.
+                    </small>
+
+                    <small class="error" *ngIf="password.errors?.['minlength']">
+                        Password must be at least 8 characters.
+                    </small>
+
+                </div>
+            </div>
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+
+                <input id="confirmPassword" type="password" name="confirmPassword"
+                    [(ngModel)]="registerUserRequest.confirmPassword" #confirmPassword="ngModel" required
+                    minlength="8" />
+
+                <div *ngIf="confirmPassword.invalid && confirmPassword.touched">
+
+                    <small class="error" *ngIf="confirmPassword.errors?.['required']">
+                        Confirm Password is required.
+                    </small>
+
+                    <small class="error" *ngIf="confirmPassword.errors?.['minlength']">
+                        Confirm Password must be at least 8 characters.
+                    </small>
+
+                </div>
+                <!-- Password Match Validation -->
+                <small class="error" *ngIf="
+                    registerUserRequest.password &&
+                    registerUserRequest.confirmPassword &&
+                    registerUserRequest.password !== registerUserRequest.confirmPassword &&
+                    confirmPassword.touched
+                ">
+                    Password and Confirm Password must match.
+                </small>
+            </div>
+
+            <button type="submit" [disabled]="registerForm.invalid || isSubmitting">
+
+                {{ isSubmitting ? 'Creating Account...' : 'Register' }}
+
+            </button>
+        </form>
+
+    </div>
+
+</div>
