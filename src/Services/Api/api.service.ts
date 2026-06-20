@@ -129,13 +129,13 @@ export class ApiService {
   }
 
 
-  async callApiWithCredAsync(method: string, endpoint: string, data?: any, withCredentials?: boolean): Promise<ApiResponse> {
+  async callApiWithCredAsync(method: string, endpoint: string, data?: any): Promise<ApiResponse> {
     try {
       const url = this.apiUrl.baseUrl + endpoint;
 
       const result = await this.http.post<ApiResponse>(url, data,
         {
-          withCredentials: withCredentials // sends HttpOnly cookie// true for refreshToken
+          withCredentials: true // sends HttpOnly cookie// true for refreshToken
         }).toPromise();
       console.log("POST Response", result);
 

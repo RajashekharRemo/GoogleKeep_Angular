@@ -94,25 +94,29 @@
 </div>
 
 
-<div class="color-card d-flex justify-content-between" *ngIf="colorBlockToggle">
-    <button class="color-code" (click)="selectColor('#fff')"
-        style="background-color: #fff; border: 0.5px solid indigo; "></button>
-    <button class="color-code" (click)="selectColor('#faafa8')" style="background-color: #faafa8;"></button>
-    <button class="color-code" (click)="selectColor('#f39f76')" style="background-color: #f39f76;"></button>
-    <button class="color-code" (click)="selectColor('#fff8b8')" style="background-color: #fff8b8;"></button>
-    <button class="color-code" (click)="selectColor('#e2f6d3')" style="background-color: #e2f6d3;"></button>
-    <button class="color-code" (click)="selectColor('#b4ddd3')" style="background-color: #b4ddd3;"></button>
-    <button class="color-code" (click)="selectColor('#d4e4ed')" style="background-color: #d4e4ed;"></button>
-    <button class="color-code" (click)="selectColor('#aeccdc')" style="background-color: #aeccdc;"></button>
-    <button class="color-code" (click)="selectColor('#d3bfbd')" style="background-color: #d3bfbd;"></button>
-    <button class="color-code" (click)="selectColor('#f6e2dd')" style="background-color: #f6e2dd;"></button>
-    <button class="color-code" (click)="selectColor('#efeff1')" style="background-color: #efeff1;"></button>
+<div class="color-card" *ngIf="colorBlockToggle">
+    <app-card-background-options (changeColor)="selectColor($event)"></app-card-background-options>
+    <!-- <div class="d-flex justify-content-between">
+        <button class="color-code" (click)="selectColor('#fff')"
+            style="background-color: #fff; border: 0.5px solid indigo; "></button>
+        <button class="color-code" (click)="selectColor('#faafa8')" style="background-color: #faafa8;"></button>
+        <button class="color-code" (click)="selectColor('#f39f76')" style="background-color: #f39f76;"></button>
+        <button class="color-code" (click)="selectColor('#fff8b8')" style="background-color: #fff8b8;"></button>
+        <button class="color-code" (click)="selectColor('#e2f6d3')" style="background-color: #e2f6d3;"></button>
+        <button class="color-code" (click)="selectColor('#b4ddd3')" style="background-color: #b4ddd3;"></button>
+        <button class="color-code" (click)="selectColor('#d4e4ed')" style="background-color: #d4e4ed;"></button>
+        <button class="color-code" (click)="selectColor('#aeccdc')" style="background-color: #aeccdc;"></button>
+        <button class="color-code" (click)="selectColor('#d3bfbd')" style="background-color: #d3bfbd;"></button>
+        <button class="color-code" (click)="selectColor('#f6e2dd')" style="background-color: #f6e2dd;"></button>
+        <button class="color-code" (click)="selectColor('#efeff1')" style="background-color: #efeff1;"></button>
+        
+    </div> -->
 </div>
 
 
 
 <div class="modal-backdrop" *ngIf="showModal" (click)="closeEditModel()">
-    <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-container" [style.background-color]="note.colorCode" (click)="$event.stopPropagation()">
 
         <!-- 
         <div class="modal-header">
@@ -123,10 +127,11 @@
 
         <div class="modal-body">
             <div>
-                <input type="text" class="form-control note-title" placeholder="Title" name="title" [(ngModel)]="note.title">
+                <input type="text" class="form-control note-title" placeholder="Title" name="title" [(ngModel)]="note.title"
+                [style.background-color]="note.colorCode">
 
                 <textarea class="form-control note-description" rows="3" placeholder="Take a note..."
-                 name="description" [(ngModel)]="note.description"></textarea>
+                 name="description" [(ngModel)]="note.description" [style.background-color]="note.colorCode"></textarea>
             </div>
             <div class="d-flex justify-content-between card-buttons">
                 <button class="tooltip-wrapper">
@@ -161,7 +166,7 @@
                     <i class="fa-solid fa-share"></i>
                     <span class="tooltip-text">Redo</span>
                 </button>
-                <button class="btn btn-light" (click)="closeEditModel()">
+                <button class="btn btn-light" [style.background-color]="note.colorCode" (click)="closeEditModel()">
                     Close
                 </button>
             </div>

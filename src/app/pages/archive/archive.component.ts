@@ -1,14 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthState } from 'src/Models/Authentication/AuthState';
+import { UserNote } from 'src/Models/Notes/UserNote';
 import { ApiService } from 'src/Services/Api/api.service';
-
-export interface ArchivedNote {
-  noteId: number;
-  title: string;
-  description: string;
-  colorCode?: string;
-  isPinned: boolean;
-  archivedOn: Date;
-}
+import { AuthService } from 'src/Services/Auth/auth.service';
 
 @Component({
   selector: 'app-archive',
@@ -17,15 +11,17 @@ export interface ArchivedNote {
 })
 export class ArchiveComponent implements OnInit {
 
-  public archivedNotes: ArchivedNote[] = [];
+  public archivedNotes: UserNote[] = [];
 
   public isLoading = false;
+  public authUser: AuthState | null = new AuthState();
 
   public errorMessage = '';
 
-  constructor(private apiService:ApiService) { }
+  constructor(private apiService: ApiService, private authService: AuthService) { }
 
   public async ngOnInit(): Promise<void> {
+    this.authUser = this.authService.getAuthState();
     await this.loadArchivedNotesAsync();
   }
 
@@ -40,11 +36,11 @@ export class ArchiveComponent implements OnInit {
       this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('GET', 'Notes/GetArchivedNotes?userId=1');
+      const response = await this.apiService.callApiAsync('GET', 'Notes/GetArchivedNotes?userId=' + this.authUser?.userId);
 
       if (!response.isSuccessStatusCode) {
-          this.errorMessage = response.message;
-          return;
+        this.errorMessage = response.message;
+        return;
       }
 
       this.archivedNotes = response.content;
@@ -67,7 +63,7 @@ export class ArchiveComponent implements OnInit {
 
   public trackByNoteId(
     index: number,
-    note: ArchivedNote
+    note: UserNote
   ): number {
     return note.noteId;
   }

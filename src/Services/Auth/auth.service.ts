@@ -1,14 +1,8 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from '../Api/api.service';
+import { AuthState } from 'src/Models/Authentication/AuthState';
 
 const AUTH_STORAGE_KEY = 'auth_state_v1';
-
-export interface AuthState {
-  userId: string;
-  email: string;
-  accessToken: string;
-  expiresAt: string;
-}
 
 @Injectable({
   providedIn: 'root'
@@ -45,7 +39,12 @@ export class AuthService {
 
   public async refreshTokenAsync(): Promise<string> {
 
-    const response = await this.apiService.callApiWithCredAsync('POST', 'Auth/refreshtoken', {}, true);
+    const response = await this.apiService.callApiWithCredAsync('POST', 'Auth/refreshtoken');
+
+    if (!response.isSuccessStatusCode || !response.content) {
+      this.logout();
+      //throw new Error('Refresh token failed');
+    }
 
     const auth = this.getAuthState();
     if (!auth) {

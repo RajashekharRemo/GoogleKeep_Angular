@@ -20,7 +20,7 @@ import { NotesComponent } from './pages/notes/notes.component';
 import { ArchiveComponent } from './pages/archive/archive.component';
 import { TrashComponent } from './pages/trash/trash.component';
 import { NotesCardComponent } from './pages/notes-card/notes-card.component';
-import { NoteEditorDialogComponent } from './pages/note-editor-dialog/note-editor-dialog.component';
+import { CardBackgroundOptionsComponent } from './pages/card-background-options/card-background-options.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +37,7 @@ import { NoteEditorDialogComponent } from './pages/note-editor-dialog/note-edito
     ArchiveComponent,
     TrashComponent,
     NotesCardComponent,
-    NoteEditorDialogComponent
+    CardBackgroundOptionsComponent,
   ],
   imports: [
     BrowserModule,

@@ -121,4 +121,9 @@ export class ForgotPasswordComponent implements OnInit {
     this.successMessage = '';
   }
 
+   public navigateToLogin(): void {
+    this.router.navigate(['/']);
+  }
+
+
 }

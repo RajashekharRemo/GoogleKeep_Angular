@@ -1,21 +1,19 @@
+
+<app-loader *ngIf="isLoading"></app-loader>
+
 <div class="trash-page">
     <div class="loading-container" *ngIf="isLoading">
-
         Loading deleted notes...
-
     </div>
 
     <div class="empty-state" *ngIf="
             !isLoading &&
             trashNotes.length === 0
         ">
-
         No notes in trash.
-
     </div>
 
     <div class="notes-grid" >
-
            <ng-container *ngFor="
                 let note of trashNotes;
                 trackBy: trackByNoteId

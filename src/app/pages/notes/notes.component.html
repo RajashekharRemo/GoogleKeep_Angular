@@ -1,3 +1,5 @@
+<app-loader *ngIf="isLoading"></app-loader>
+
 <div class="notes-page">
 
     <!-- Take Note Section -->
@@ -15,18 +17,19 @@
 
         <!-- Expanded View -->
 
-        <div class="take-note-expanded" *ngIf="isNoteEditorVisible">
+        <div class="take-note-expanded" [style.background-color]="createNoteRequest.colorCode"
+            *ngIf="isNoteEditorVisible">
 
             <input type="text" class="form-control note-title" placeholder="Title"
-                [(ngModel)]="createNoteRequest.title">
+                [(ngModel)]="createNoteRequest.title" [style.background-color]="createNoteRequest.colorCode">
 
             <textarea class="form-control note-description" rows="2" placeholder="Take a note..."
-                [(ngModel)]="createNoteRequest.description"></textarea>
+                [(ngModel)]="createNoteRequest.description" [style.background-color]="createNoteRequest.colorCode"></textarea>
 
             <div class="note-expanded-footer">
 
                 <div class="d-flex justify-content-between card-buttons">
-                    <button class="tooltip-wrapper">
+                    <button class="tooltip-wrapper" (click)="callColors()">
                         <i class="fa-solid fa-palette"></i>
                         <span class="tooltip-text">Change color</span>
                     </button>
@@ -47,10 +50,6 @@
                         <span class="tooltip-text">Archive</span>
                     </button>
                     <button class="tooltip-wrapper">
-                        <i class="fa-solid fa-box-archive"></i>
-                        <span class="tooltip-text">Un Archive</span>
-                    </button>
-                    <button class="tooltip-wrapper">
                         <i class="fa-solid fa-ellipsis-vertical"></i>
                         <span class="tooltip-text">More</span>
                     </button>
@@ -62,17 +61,14 @@
                         <i class="fa-solid fa-share"></i>
                         <span class="tooltip-text">Redo</span>
                     </button>
-                    <!-- <button class="btn btn-primary" (click)="createNoteAsync()">
-                    Save
-                </button> -->
-                    <button class="btn btn-light" (click)="createNoteAsync()">
+                    <button class="btn btn-light" (click)="createNoteAsync()" [style.background-color]="createNoteRequest.colorCode">
                         Close
                     </button>
 
                 </div>
-
-
-
+                <div class="color-card" *ngIf="colorBlockToggle">
+                    <app-card-background-options (changeColor)="selectColor($event)"></app-card-background-options>
+                </div>
 
             </div>
 
@@ -81,7 +77,6 @@
     </div>
 
     <div class="notes-grid">
-
         <ng-container *ngFor="
                 let note of notes;
                 trackBy: trackByNoteId

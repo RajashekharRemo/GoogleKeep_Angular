@@ -1,6 +1,7 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AuthState } from 'src/Models/Authentication/AuthState';
 import { ApiService } from 'src/Services/Api/api.service';
-import { Note } from '../notes/notes.component';
+import { AuthService } from 'src/Services/Auth/auth.service';
 
 @Component({
   selector: 'app-notes-card',
@@ -9,11 +10,14 @@ import { Note } from '../notes/notes.component';
 })
 export class NotesCardComponent implements OnInit {
 
-  constructor(private apiService: ApiService) { }
+  constructor(private apiService: ApiService, private authService: AuthService) { }
 
   ngOnInit(): void {
+    this.authUser = this.authService.getAuthState();
+
   }
 
+  public authUser: AuthState | null = new AuthState();
   @Input() note: any;
   @Input() compName!: string;
   @Output() loadNotes = new EventEmitter<any>();
@@ -60,8 +64,8 @@ export class NotesCardComponent implements OnInit {
     await this.saveEditNoteAsync();
 
   }
-  
-  
+
+
 
 
   public async selectColor(colorCode: string): Promise<void> {
@@ -128,7 +132,9 @@ export class NotesCardComponent implements OnInit {
       //this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('PATCH', 'Notes/archiveNote?userId=1&noteId=' + this.note.noteId);
+      const response = await this.apiService.callApiAsync(
+        'PATCH', 
+        'Notes/archiveNote?userId='+this.authUser?.userId+'&noteId=' + this.note.noteId);
 
       if (!response.isSuccessStatusCode) {
         this.errorMessage = response.message;
@@ -153,7 +159,9 @@ export class NotesCardComponent implements OnInit {
       //this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('PATCH', 'Notes/unArchiveNote?userId=1&noteId=' + this.note.noteId);
+      const response = await this.apiService.callApiAsync(
+        'PATCH', 
+        'Notes/unArchiveNote?userId='+this.authUser?.userId+'&noteId=' + this.note.noteId);
 
       if (!response.isSuccessStatusCode) {
         this.errorMessage = response.message;
@@ -178,7 +186,9 @@ export class NotesCardComponent implements OnInit {
       //this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('PATCH', 'Notes/trashNote?userId=1&noteId=' + this.note.noteId);
+      const response = await this.apiService.callApiAsync(
+        'PATCH', 
+        'Notes/trashNote?userId='+this.authUser?.userId+'&noteId=' + this.note.noteId);
 
       if (!response.isSuccessStatusCode) {
         this.errorMessage = response.message;
@@ -203,7 +213,9 @@ export class NotesCardComponent implements OnInit {
       //this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('PATCH', 'Notes/deleteNote?userId=1&noteId=' + this.note.noteId);
+      const response = await this.apiService.callApiAsync(
+        'PATCH', 
+        'Notes/deleteNote?userId='+this.authUser?.userId+'&noteId=' + this.note.noteId);
 
       if (!response.isSuccessStatusCode) {
         this.errorMessage = response.message;
@@ -228,7 +240,9 @@ export class NotesCardComponent implements OnInit {
       //this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('PATCH', 'Notes/restoreTrashNote?userId=1&noteId=' + this.note.noteId);
+      const response = await this.apiService.callApiAsync(
+        'PATCH', 
+        'Notes/restoreTrashNote?userId='+this.authUser?.userId+'&noteId=' + this.note.noteId);
 
       if (!response.isSuccessStatusCode) {
         this.errorMessage = response.message;

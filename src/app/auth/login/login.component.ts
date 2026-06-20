@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
       console.log('Login Request:', this.loginRequest);
 
 
-      const response = await this.apiService.callApiAsync('POST', 'Auth/loginuser', this.loginRequest);
+      const response = await this.apiService.callApiWithCredAsync('POST', 'Auth/loginuser', this.loginRequest);
 
       if (response.isSuccessStatusCode) {
         console.log(response.content);
@@ -58,6 +58,9 @@ export class LoginComponent implements OnInit {
         });
         form.resetForm();
         // redirect to login page
+
+        this.router.navigate(['/home']);
+
       } else {
         alert(response.message);
       }

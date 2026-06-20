@@ -36,7 +36,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
                 if (error.status === 401) {
 
-                    // 🔥 Convert Promise → Observable
+                    // Convert Promise → Observable
                     return from(this.authService.refreshTokenAsync()).pipe(
 
                         switchMap((newToken: string) => {

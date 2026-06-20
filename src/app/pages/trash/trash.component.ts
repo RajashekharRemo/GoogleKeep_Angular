@@ -1,14 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthState } from 'src/Models/Authentication/AuthState';
+import { UserNote } from 'src/Models/Notes/UserNote';
 import { ApiService } from 'src/Services/Api/api.service';
-
-export interface DeletedNote {
-  noteId: number;
-  title: string;
-  description: string;
-  colorCode?: string;
-  deletedOn: Date;
-}
-
+import { AuthService } from 'src/Services/Auth/auth.service';
 
 @Component({
   selector: 'app-trash',
@@ -17,15 +11,17 @@ export interface DeletedNote {
 })
 export class TrashComponent implements OnInit {
 
-  public trashNotes: DeletedNote[] = [];
+  public trashNotes: UserNote[] = [];
+  public authUser: AuthState | null = new AuthState();
 
   public isLoading = false;
 
   public errorMessage = '';
 
-  constructor(private apiService:ApiService) { }
+  constructor(private apiService: ApiService, private authService: AuthService) { }
 
   public async ngOnInit(): Promise<void> {
+    this.authUser = this.authService.getAuthState();
     await this.loadTrashNotesAsync();
   }
 
@@ -40,14 +36,14 @@ export class TrashComponent implements OnInit {
       //await new Promise(resolve => setTimeout(resolve, 500));
 
       const response =
-          await this.apiService.callApiAsync(
-              'GET',
-              'Notes/getTrashNotes?userId=1'
-          );
+        await this.apiService.callApiAsync(
+          'GET',
+          'Notes/getTrashNotes?userId=' + this.authUser?.userId
+        );
 
       if (!response.isSuccessStatusCode) {
-          this.errorMessage = response.message;
-          return;
+        this.errorMessage = response.message;
+        return;
       }
 
       this.trashNotes = response.content;
@@ -67,7 +63,7 @@ export class TrashComponent implements OnInit {
 
   public trackByNoteId(
     index: number,
-    note: DeletedNote
+    note: UserNote
   ): number {
     return note.noteId;
   }

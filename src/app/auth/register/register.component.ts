@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ApiService } from 'src/Services/Api/api.service';
 
 
@@ -18,7 +19,7 @@ export interface RegisterUserRequest {
 })
 export class RegisterComponent implements OnInit {
 
-  constructor(private apiService: ApiService) { }
+  constructor(private apiService: ApiService, private readonly router: Router) { }
 
   ngOnInit(): void {
   }
@@ -66,5 +67,9 @@ export class RegisterComponent implements OnInit {
     }
   }
 
+
+  public navigateToLogin(): void {
+    this.router.navigate(['/']);
+  }
 
 }

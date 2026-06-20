@@ -1,15 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthState } from 'src/Models/Authentication/AuthState';
+import { UserNote } from 'src/Models/Notes/UserNote';
 import { ApiService } from 'src/Services/Api/api.service';
-
-export interface Note {
-  noteId: number;
-  title: string;
-  description: string;
-  colorCode?: string;
-  isPinned: boolean;
-  // createdAt: Date;
-  // ModifiedAt: Date;
-}
+import { AuthService } from 'src/Services/Auth/auth.service';
 
 @Component({
   selector: 'app-notes',
@@ -18,14 +11,16 @@ export interface Note {
 })
 export class NotesComponent implements OnInit {
 
-  public notes: Note[] = [];
-  
+  public notes: Array<UserNote> = [];
+
+  public authUser: AuthState | null = new AuthState();
   public isLoading = false;
   public errorMessage = '';
 
-  constructor(private apiService: ApiService) { }
+  constructor(private apiService: ApiService, private authService: AuthService) { }
 
   public async ngOnInit(): Promise<void> {
+    this.authUser = this.authService.getAuthState();
     await this.loadNotesAsync();
   }
 
@@ -36,7 +31,7 @@ export class NotesComponent implements OnInit {
       this.isLoading = true;
       this.errorMessage = '';
 
-      const response = await this.apiService.callApiAsync('GET', 'Notes/getNotes?userId=1');
+      const response = await this.apiService.callApiAsync('GET', 'Notes/getNotes?userId=' + this.authUser?.userId);
 
       if (!response.isSuccessStatusCode) {
         this.errorMessage = response.message;
@@ -59,7 +54,7 @@ export class NotesComponent implements OnInit {
 
   public trackByNoteId(
     index: number,
-    note: Note
+    note: UserNote
   ): number {
     return note.noteId;
   }
@@ -71,7 +66,8 @@ export class NotesComponent implements OnInit {
 
   public createNoteRequest = {
     title: '',
-    description: ''
+    description: '',
+    colorCode: ''
   };
 
   public openNoteEditor(): void {
@@ -89,10 +85,10 @@ export class NotesComponent implements OnInit {
     }
 
     let dataToSend = {
-      UserId: 1,
+      UserId: this.authUser?.userId,
       Title: this.createNoteRequest.title,
       Description: this.createNoteRequest.description,
-      ColorCode: '#ffffff',
+      ColorCode: this.createNoteRequest.colorCode,
       IsPinned: false,
     }
 
@@ -102,10 +98,11 @@ export class NotesComponent implements OnInit {
       this.errorMessage = response.message;
       return;
     }
-    
+
     this.createNoteRequest = {
       title: '',
-      description: ''
+      description: '',
+      colorCode: ''
     };
 
     this.isNoteEditorVisible = false;
@@ -114,5 +111,19 @@ export class NotesComponent implements OnInit {
 
   }
 
+
+
+
+  public colorBlockToggle = false;
+
+  callColors() {
+    debugger
+    this.colorBlockToggle = !this.colorBlockToggle;
+
+  }
+
+  selectColor(colorCode: string) {
+    this.createNoteRequest.colorCode = colorCode;
+  }
 
 }

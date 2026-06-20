@@ -8,6 +8,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { NotesComponent } from './pages/notes/notes.component';
 import { ArchiveComponent } from './pages/archive/archive.component';
 import { TrashComponent } from './pages/trash/trash.component';
+import { AuthGuard } from 'src/core/guards/auth.guard';
 
 const routes: Routes = [
   // {
@@ -28,24 +29,23 @@ const routes: Routes = [
       },
       {
         path: '',
-        component: NotesComponent
+        component: NotesComponent,
+        canActivate: [AuthGuard]// protected route
       },
       {
         path: 'archive',
-        component: ArchiveComponent
+        component: ArchiveComponent,
+        canActivate: [AuthGuard]
       },
       {
         path: 'trash',
-        component: TrashComponent
+        component: TrashComponent,
+        canActivate: [AuthGuard]
       },
     ]
   },
   { path: "register", component: RegisterComponent },
   { path: "forgot-password", component: ForgotPasswordComponent },
-
-  // {
-  //   path: 'home', component: HomeComponent, canActivate: [AuthGuard]   // protected route
-  // },
 
   { path: "not-found", component: PageNotFoundComponent },
   {
